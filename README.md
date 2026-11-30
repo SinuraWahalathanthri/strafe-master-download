@@ -6,13 +6,13 @@
 
 ## ⬇️ [Download StrafeMaster.exe](https://github.com/SinuraWahalathanthri/strafe-master-download/releases/latest/download/StrafeMaster.exe)
 
-Double-click to run. No installer needed. If Windows SmartScreen appears, click **More info → Run anyway**.
+Double-click it and press **Install**. It installs just for you, so no admin rights are needed, and adds itself to your Start menu. If Windows SmartScreen appears, click **More info → Run anyway**. To remove it, go to **Settings → Apps → Strafe Master → Uninstall**.
 
 ### Features
 - **Snap tap:** the last direction you press wins instantly, then hands back when you let go.
 - **Any key pairs:** letters, numbers, numpad, arrows, with Last input / First input / Neutral modes.
 - **Practice overlay:** goes green on a STRAIGHT SHOT (A + D + Left Click), tracks your accuracy, and works on any monitor.
-- **Light on your PC:** about 0.02% CPU, ~150 KB, runs from the tray, and **F8** toggles it anywhere.
+- **Light on your PC:** about 0.02% CPU, under 200 KB, runs from the tray, and **F8** toggles it anywhere.
 
 ### ⚠️ Fair play
 Some games restrict snap-tap/SOCD software (for example, Valve's official CS2 servers). Check the rules for your game and press **F8** to switch the engine off where it isn't allowed.
