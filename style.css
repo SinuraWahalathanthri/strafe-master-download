@@ -37,7 +37,26 @@ b,strong{color:var(--text);font-weight:600}
 .brand-name.small{font-size:18px}
 .links{display:flex;gap:26px;margin-left:auto}
 .links a{font-family:var(--display);font-size:17px;color:var(--sub);transition:color .15s}
-.links a:hover{color:var(--accent)}
+.links a:hover,.links a.active{color:var(--accent)}
+.nav{transition:background .3s,box-shadow .3s}
+.nav.scrolled{background:rgba(5,7,11,.92);box-shadow:0 12px 34px rgba(0,0,0,.5)}
+
+/* SCROLL ANIMATIONS (html.anim is only set when the visitor allows motion) */
+.scroll-bar{position:fixed;top:0;left:0;right:0;height:2px;z-index:60;pointer-events:none;transform-origin:0 50%;transform:scaleX(0);
+  background:linear-gradient(90deg,var(--accent),#FF2E63);box-shadow:0 0 12px rgba(0,245,212,.7)}
+.anim .rv{opacity:0;translate:0 34px;
+  transition:opacity .8s cubic-bezier(.2,.7,.2,1) var(--d,0s),translate .8s cubic-bezier(.2,.7,.2,1) var(--d,0s),scale .8s cubic-bezier(.2,.7,.2,1) var(--d,0s),
+    border-color .2s,transform .2s,box-shadow .2s}
+.anim .rv.from-l{translate:-46px 0}
+.anim .rv.from-r{translate:60px 0}
+.anim .rv.zoom{translate:0 24px;scale:.94}
+.anim .rv.in{opacity:1;translate:0 0;scale:1}
+.anim .rv.pop .ic{opacity:0;scale:.4;rotate:-25deg;
+  transition:opacity .4s ease calc(var(--d,0s) + .25s),scale .7s cubic-bezier(.3,1.7,.5,1) calc(var(--d,0s) + .25s),rotate .7s cubic-bezier(.3,1.7,.5,1) calc(var(--d,0s) + .25s)}
+.anim .rv.pop.in .ic{opacity:1;scale:1;rotate:0deg}
+.card:hover .ic svg{animation:icon-buzz .5s ease}
+@keyframes icon-buzz{30%{transform:scale(1.18) rotate(-6deg)}60%{transform:scale(.96) rotate(4deg)}}
+#heroOverlay{will-change:transform}
 
 /* BUTTONS */
 .btn{display:inline-flex;align-items:center;gap:10px;font-family:var(--display);font-size:18px;letter-spacing:.3px;
