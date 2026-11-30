@@ -14,6 +14,9 @@ Double-click it and press **Install**. It installs just for you, so no admin rig
 - **Practice overlay:** goes green on a STRAIGHT SHOT (A + D + Left Click), tracks your accuracy, and works on any monitor.
 - **Light on your PC:** about 0.02% CPU, under 200 KB, runs from the tray, and **F8** toggles it anywhere.
 
+### ⭐ Pro: free for 7 days
+Every download includes a 7-day Pro trial with per-game profiles, practice stats history, overlay themes and shot sounds. To keep Pro, get a license key from Sinura Wahalathanthri (lifetime keys available) and paste it on the app's **Pro** page.
+
 ### ⚠️ Fair play
 Some games restrict snap-tap/SOCD software (for example, Valve's official CS2 servers). Check the rules for your game and press **F8** to switch the engine off where it isn't allowed.
 
