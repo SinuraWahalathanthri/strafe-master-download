@@ -66,7 +66,7 @@
         </a>
         <a class="btn btn-ghost btn-lg" href="#try">Try it in your browser</a>
       </div>
-      <p class="meta"><span class="ver">v1.2.1</span> · 230 KB · Windows 10 / 11 · Free · 7-day Pro trial included</p>
+      <p class="meta"><span class="ver">v1.3.0</span> · 238 KB · Windows 10 / 11 · Free · 7-day Pro trial included</p>
     </div>
 
     <div class="hero-visual" aria-hidden="true">
@@ -79,7 +79,8 @@
           <div class="k k-d" data-k="d">D</div>
           <div class="k k-lmb" data-k="lmb">LMB</div>
         </div>
-        <div class="ov-status" id="heroStatus">HOLD A + D</div>
+        <div class="ov-status" id="heroStatus">MOVING · WAIT</div>
+        <div class="ov-speed"><div class="ov-speed-top"><span>SPEED</span><span id="heroSpeedVal">100%</span></div><div class="ov-speed-track"><div class="ov-speed-fill" id="heroSpeedFill"></div><div class="ov-speed-zone"></div></div></div>
         <div class="ov-stats" id="heroStats">SHOTS 0 · STRAIGHT 0</div>
       </div>
     </div>
@@ -88,7 +89,7 @@
   <!-- STATS STRIP -->
   <section class="container strip">
     <div><span class="v c">0.02%</span><span class="d">CPU in background</span></div>
-    <div><span class="v">230 KB</span><span class="d">one-click install</span></div>
+    <div><span class="v">238 KB</span><span class="d">one-click install</span></div>
     <div><span class="v">ZERO</span><span class="d">polling — fully event driven</span></div>
     <div><span class="v c">16</span><span class="d">custom key pairs</span></div>
   </section>
@@ -130,7 +131,7 @@
     <div class="grid">
       <article class="card"><div class="ic">⚡</div><h3>Instant direction switch</h3><p>The newest key takes over the moment you press it and hands back the moment you let go. No dead zone, no stutter.</p></article>
       <article class="card"><div class="ic">⌨️</div><h3>Any keys, any layout</h3><p>Pair letters, number keys, numpad, arrows or F-keys. Up to 16 pairs, each with Last input, First input or Neutral mode.</p></article>
-      <article class="card"><div class="ic">🎯</div><h3>Counter-strafe overlay</h3><p>Goes green when you fire with both strafe keys held. Tracks shots and accuracy so you can see yourself improve.</p></article>
+      <article class="card"><div class="ic">🎯</div><h3>Counter-strafe overlay</h3><p>Judges every shot by your estimated in-game speed, the way VALORANT does, and tells you how many ms too early you fired.</p></article>
       <article class="card"><div class="ic">🖥️</div><h3>Second-monitor ready</h3><p>Click-through and always on top. Put it on any screen, anchor it, resize it, or drag it exactly where you want.</p></article>
       <article class="card"><div class="ic">🪶</div><h3>Zero FPS impact</h3><p>Event-driven hooks on their own thread, no polling, no GPU usage. About 0.02% CPU while you play.</p></article>
       <article class="card"><div class="ic">🔌</div><h3>Runs in the tray</h3><p>Starts with Windows if you want. Press <kbd>F8</kbd> anywhere, even in-game, to switch it on or off.</p></article>
@@ -142,23 +143,23 @@
     <div>
       <p class="kicker">PRACTICE OVERLAY</p>
       <h2>Train the shot that lands.</h2>
-      <p class="sub">In most tactical shooters your bullets go straight when you've stopped moving. The overlay shows your keys and mouse live and tells you instantly whether your shot was clean.</p>
+      <p class="sub">VALORANT only counts your shot as accurate once you've slowed below <b>27.5% of run speed</b>, about <b>0.1 s</b> after you start stopping. The overlay estimates your speed from the keys the game receives, using Riot's measured stop timings, and judges every click at the exact moment you fire.</p>
       <ul class="legend">
-        <li><span class="dot good"></span><b>STRAIGHT SHOT</b> — fired with A + D held</li>
-        <li><span class="dot hot"></span><b>MOVING SHOT</b> — fired while still strafing</li>
-        <li><span class="dot acc"></span><b>READY — FIRE</b> — you're set, take the shot</li>
+        <li><span class="dot good"></span><b>STRAIGHT SHOT · +38 MS</b> — you'd slowed into the accurate zone</li>
+        <li><span class="dot hot"></span><b>MOVING SHOT · 56 MS EARLY</b> — wait that much longer next time</li>
+        <li><span class="dot acc"></span><b>ACCURATE — FIRE</b> — the speed bar is in the green zone</li>
       </ul>
       <p class="sub small">Tip: use Borderless / Windowed Fullscreen to see it over your game, or put it on a second monitor with any display mode.</p>
     </div>
     <div class="shot-stack" aria-hidden="true">
       <div class="ov mini good">
-        <div class="ov-status s-good">STRAIGHT SHOT</div>
+        <div class="ov-status s-good">STRAIGHT SHOT · +38 MS</div>
       </div>
       <div class="ov mini hot">
-        <div class="ov-status s-hot">MOVING SHOT</div>
+        <div class="ov-status s-hot">MOVING SHOT · 56 MS EARLY</div>
       </div>
       <div class="ov mini">
-        <div class="ov-status s-ready">READY — FIRE</div>
+        <div class="ov-status s-ready">ACCURATE — FIRE</div>
       </div>
     </div>
   </section>
@@ -206,7 +207,7 @@
           <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v12m0 0l-5-5m5 5l5-5M4 19h16" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg>
           Download StrafeMaster.exe
         </a>
-        <p class="meta center"><span class="ver">v1.2.1</span> · Windows 10 / 11 · <span id="dlCount"></span></p>
+        <p class="meta center"><span class="ver">v1.3.0</span> · Windows 10 / 11 · <span id="dlCount"></span></p>
         <a class="notes" href="https://github.com/SinuraWahalathanthri/strafe-master-download/releases" target="_blank" rel="noopener">Release notes &amp; older versions →</a>
       </div>
     </div>

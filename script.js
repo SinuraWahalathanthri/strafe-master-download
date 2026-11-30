@@ -26,20 +26,18 @@
     var kA = hero.querySelector("[data-k=a]"), kD = hero.querySelector("[data-k=d]"), kL = hero.querySelector("[data-k=lmb]");
     var status = document.getElementById("heroStatus"), stats = document.getElementById("heroStats");
     var shots = 0, straight = 0;
+    // Realistic loop: run right, counter-strafe (snap tap gives the game A), wait for the speed to drop, fire.
     var frames = [
-      { a: 0, d: 0, l: 0, t: "HOLD A + D", s: "", ms: 900 },
-      { a: 1, d: 0, l: 0, t: "STRAFING", s: "", recv: "a", ms: 650 },
-      { a: 1, d: 1, l: 0, t: "READY — FIRE", s: "s-ready", recv: "d", ms: 520 },
-      { a: 1, d: 1, l: 1, t: "STRAIGHT SHOT", s: "s-good", recv: "d", shot: true, good: true, ms: 1100 },
-      { a: 0, d: 0, l: 0, t: "HOLD A + D", s: "", ms: 700 },
-      { a: 0, d: 1, l: 0, t: "STRAFING", s: "", recv: "d", ms: 500 },
-      { a: 0, d: 1, l: 1, t: "MOVING SHOT", s: "s-hot", recv: "d", shot: true, ms: 1000 },
-      { a: 0, d: 0, l: 0, t: "HOLD A + D", s: "", ms: 600 },
-      { a: 0, d: 1, l: 0, t: "STRAFING", s: "", recv: "d", ms: 450 },
-      { a: 1, d: 1, l: 0, t: "READY — FIRE", s: "s-ready", recv: "a", ms: 480 },
-      { a: 1, d: 1, l: 1, t: "STRAIGHT SHOT", s: "s-good", recv: "a", shot: true, good: true, ms: 1200 }
+      { a: 0, d: 1, l: 0, recv: "d", t: "MOVING · WAIT", s: "", v: 100, ms: 800 },
+      { a: 1, d: 1, l: 0, recv: "a", t: "MOVING · WAIT", s: "", v: 55, ms: 130 },
+      { a: 0, d: 0, l: 0, t: "ACCURATE — FIRE", s: "s-ready", v: 12, ms: 300 },
+      { a: 0, d: 0, l: 1, t: "STRAIGHT SHOT · +42 MS", s: "s-good", v: 0, shot: true, good: true, ms: 1200 },
+      { a: 1, d: 0, l: 0, recv: "a", t: "MOVING · WAIT", s: "", v: 100, ms: 750 },
+      { a: 1, d: 1, l: 0, recv: "d", t: "MOVING · WAIT", s: "", v: 72, ms: 90 },
+      { a: 1, d: 1, l: 1, recv: "d", t: "MOVING SHOT · 54 MS EARLY", s: "s-hot", v: 64, shot: true, ms: 1200 },
+      { a: 0, d: 0, l: 0, t: "ACCURATE — FIRE", s: "s-ready", v: 0, ms: 700 }
     ];
-    var i = 0;
+    var spFill = document.getElementById("heroSpeedFill"), spVal = document.getElementById("heroSpeedVal");    var i = 0;
     var step = function () {
       var f = frames[i];
       var green = f.l && f.good;
@@ -48,6 +46,13 @@
       });
       kL.className = "k k-lmb" + (f.l ? (green ? " good" : " bad") : "");
       status.textContent = f.t;
+      if (spFill) {
+        var inZone = f.v <= 27.5;
+        spFill.style.width = f.v + "%";
+        spFill.className = "ov-speed-fill" + (inZone ? " in" : "");
+        spVal.textContent = f.v + "%" + (inZone ? " · ACCURATE" : "");
+        spVal.className = inZone ? "in" : "";
+      }
       status.className = "ov-status " + f.s;
       hero.classList.toggle("is-good", !!green);
       if (f.shot) {

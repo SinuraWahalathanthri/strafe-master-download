@@ -11,7 +11,7 @@ Double-click it and press **Install**. It installs just for you, so no admin rig
 ### Features
 - **Snap tap:** the last direction you press wins instantly, then hands back when you let go.
 - **Any key pairs:** letters, numbers, numpad, arrows, with Last input / First input / Neutral modes.
-- **Practice overlay:** goes green on a STRAIGHT SHOT (A + D + Left Click), tracks your accuracy, and works on any monitor.
+- **Practice overlay:** judges every shot by your estimated in-game speed (VALORANT timing), shows how many ms too early you fired, and works on any monitor.
 - **Light on your PC:** about 0.02% CPU, under 200 KB, runs from the tray, and **F8** toggles it anywhere.
 
 ### ⭐ Pro: free for 7 days
