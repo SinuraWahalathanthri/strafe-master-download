@@ -22,7 +22,11 @@
       var y = window.pageYOffset, max = root.scrollHeight - window.innerHeight;
       bar.style.transform = "scaleX(" + (max > 0 ? Math.min(1, y / max) : 0) + ")";
       if (nav) nav.classList.toggle("scrolled", y > 10);
-      if (heroOv && !reduce && y < window.innerHeight * 1.3) heroOv.style.transform = "translateY(" + (y * 0.12).toFixed(1) + "px)";
+      // Hero parallax only when the hero is side by side; when stacked (phones/tablets) the overlay sits right above the stats strip.
+      if (heroOv && !reduce) {
+        var sideBySide = window.innerWidth > 960;
+        heroOv.style.transform = sideBySide && y > 0 ? "translateY(" + Math.min(40, y * 0.12).toFixed(1) + "px)" : "";
+      }
       // Backup for fast flicks / nav-link jumps: anything at or above the fold is revealed.
       if (pending.length) {
         var limit = window.innerHeight * 0.94;

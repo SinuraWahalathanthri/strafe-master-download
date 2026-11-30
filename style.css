@@ -56,7 +56,7 @@ b,strong{color:var(--text);font-weight:600}
 .anim .rv.pop.in .ic{opacity:1;scale:1;rotate:0deg}
 .card:hover .ic svg{animation:icon-buzz .5s ease}
 @keyframes icon-buzz{30%{transform:scale(1.18) rotate(-6deg)}60%{transform:scale(.96) rotate(4deg)}}
-#heroOverlay{will-change:transform}
+.strip{position:relative;z-index:2}
 
 /* BUTTONS */
 .btn{display:inline-flex;align-items:center;gap:10px;font-family:var(--display);font-size:18px;letter-spacing:.3px;
@@ -218,6 +218,8 @@ details p{margin-top:12px;color:var(--body);font-size:16.5px}
   .grid{grid-template-columns:1fr}
   .ov-keys{grid-template-columns:repeat(3,56px) 10px 60px;grid-template-rows:56px 56px}
   .k{font-size:22px}
+  .ov-status{font-size:17px;letter-spacing:.5px;white-space:nowrap}
+  .ov.mini .ov-status{font-size:20px;white-space:nowrap}
   .io-state{margin-left:0;width:100%}
   .download-card{padding:30px 24px}
   .ov.mini.hot{margin-left:20px}.ov.mini:last-child{margin-left:40px}
