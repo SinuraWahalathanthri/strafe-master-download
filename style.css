@@ -221,9 +221,9 @@ details p{margin-top:12px;color:var(--body);font-size:16.5px}
 @media (max-width:960px){.pro-grid{grid-template-columns:1fr 1fr}}
 @media (max-width:620px){.pro-grid{grid-template-columns:1fr}.pro-buy{padding:22px}}
 
-/* Instagram buy button */
+/* WhatsApp buy button */
 .pro-actions{display:flex;gap:12px;flex-wrap:wrap}
-.btn-ig{color:#fff;background:linear-gradient(135deg,#F58529 0%,#DD2A7B 45%,#8134AF 75%,#515BD4 100%)}
-.btn-ig:hover{background:linear-gradient(135deg,#F79A4A 0%,#E4498F 45%,#9550BE 75%,#6A73DD 100%);box-shadow:0 0 34px rgba(221,42,123,.45)}
+.btn-wa{color:#fff;background:#25D366}
+.btn-wa:hover{background:#3BE07A;box-shadow:0 0 34px rgba(37,211,102,.45)}
 .ig-handle{color:var(--warn);text-decoration:none;border-bottom:1px dotted rgba(255,176,32,.6)}
 .ig-handle:hover{color:#FFC85A;border-bottom-style:solid}

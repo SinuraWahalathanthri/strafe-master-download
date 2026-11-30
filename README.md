@@ -15,7 +15,7 @@ Double-click it and press **Install**. It installs just for you, so no admin rig
 - **Light on your PC:** about 0.02% CPU, under 200 KB, runs from the tray, and **F8** toggles it anywhere.
 
 ### ⭐ Pro: free for 7 days
-Every download includes a 7-day Pro trial with per-game profiles, practice stats history, overlay themes and shot sounds. To keep Pro, message [@hi.itz_me_sinu_ on Instagram](https://www.instagram.com/hi.itz_me_sinu_/) to buy a license key (lifetime keys available) and paste it on the app's **Pro** page.
+Every download includes a 7-day Pro trial with per-game profiles, practice stats history, overlay themes and shot sounds. To keep Pro, message [+94 76 613 3230 on WhatsApp](https://wa.me/94766133230) to buy a license key (lifetime keys available) and paste it on the app's **Pro** page.
 
 ### ⚠️ Fair play
 Some games restrict snap-tap/SOCD software (for example, Valve's official CS2 servers). Check the rules for your game and press **F8** to switch the engine off where it isn't allowed.
