@@ -1,0 +1,200 @@
+<!DOCTYPE html>
+<!-- Strafe Master — © 2026 Sinura Wahalathanthri. All rights reserved. -->
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Strafe Master — Snap tap for any keyboard</title>
+<meta name="description" content="Free Windows app that gives any membrane keyboard snap tap (SOCD) movement, plus a live overlay to train perfect counter-strafes. ~0.02% CPU, 150 KB, no install.">
+<meta name="author" content="Sinura Wahalathanthri">
+<meta name="theme-color" content="#07090E">
+<meta property="og:title" content="Strafe Master — Last key wins.">
+<meta property="og:description" content="Snap tap for any keyboard, plus a counter-strafe practice overlay. Free for Windows.">
+<meta property="og:image" content="og.png">
+<meta property="og:type" content="website">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="favicon.ico">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Semi+Condensed:wght@500;600;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div class="bg-grid"></div>
+
+<!-- NAV -->
+<header class="nav">
+  <div class="container nav-inner">
+    <a href="#" class="brand" aria-label="Strafe Master home">
+      <span class="mark" aria-hidden="true">
+        <svg viewBox="0 0 46 46"><path d="M15 15 L8 23 L15 31 M31 15 L38 23 L31 31" fill="none" stroke="currentColor" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round"/><rect x="21.3" y="13" width="3.4" height="20" rx="1.7" fill="#FF2E63"/></svg>
+      </span>
+      <span class="brand-name">STRAFE <b>MASTER</b></span>
+    </a>
+    <nav class="links">
+      <a href="#try">Try it</a>
+      <a href="#features">Features</a>
+      <a href="#overlay">Overlay</a>
+      <a href="#faq">FAQ</a>
+    </nav>
+    <a class="btn btn-sm dl-link" href="#download">Download</a>
+  </div>
+</header>
+
+<main>
+  <!-- HERO -->
+  <section class="hero container">
+    <div class="hero-copy">
+      <p class="kicker">SNAP TAP FOR ANY KEYBOARD</p>
+      <h1>LAST KEY<br><span class="glow-text">WINS.</span></h1>
+      <p class="lede">Rapid-trigger style strafing on the <strong>membrane keyboard you already own</strong>, plus a live overlay that trains perfect counter-strafes.</p>
+      <div class="cta-row">
+        <a class="btn btn-lg dl-link" href="https://github.com/SinuraWahalathanthri/strafe-master-download/releases/latest/download/StrafeMaster.exe">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v12m0 0l-5-5m5 5l5-5M4 19h16" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          Download for Windows
+        </a>
+        <a class="btn btn-ghost btn-lg" href="#try">Try it in your browser</a>
+      </div>
+      <p class="meta"><span class="ver">v1.0.0</span> · 153 KB · Windows 10 / 11 · Free · No install</p>
+    </div>
+
+    <div class="hero-visual" aria-hidden="true">
+      <div class="ov" id="heroOverlay">
+        <div class="ov-head"><span>STRAFE <b>MASTER</b></span><span class="ov-on">SNAP TAP ON</span></div>
+        <div class="ov-keys">
+          <div class="k k-w">W</div>
+          <div class="k k-a" data-k="a">A</div>
+          <div class="k k-s">S</div>
+          <div class="k k-d" data-k="d">D</div>
+          <div class="k k-lmb" data-k="lmb">LMB</div>
+        </div>
+        <div class="ov-status" id="heroStatus">HOLD A + D</div>
+        <div class="ov-stats" id="heroStats">SHOTS 0 · STRAIGHT 0</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- STATS STRIP -->
+  <section class="container strip">
+    <div><span class="v c">0.02%</span><span class="d">CPU in background</span></div>
+    <div><span class="v">150 KB</span><span class="d">single exe</span></div>
+    <div><span class="v">ZERO</span><span class="d">polling — fully event driven</span></div>
+    <div><span class="v c">16</span><span class="d">custom key pairs</span></div>
+  </section>
+
+  <!-- TRY IT -->
+  <section id="try" class="section container">
+    <p class="kicker">TRY IT — RIGHT NOW</p>
+    <h2>Feel the difference.</h2>
+    <p class="sub">Click the box, then hold <kbd>A</kbd> and tap <kbd>D</kbd>. Flip snap tap off to see what a normal keyboard does: holding both keys = you stop dead.</p>
+
+    <div class="demo" id="demo" tabindex="0">
+      <div class="demo-top">
+        <span class="demo-hint" id="demoHint">Click here, then use A / D</span>
+        <label class="switch">
+          <input type="checkbox" id="snapToggle" checked>
+          <span class="track"><span class="knob"></span></span>
+          <span class="switch-label" id="snapLabel">SNAP TAP ON</span>
+        </label>
+      </div>
+
+      <div class="arena">
+        <div class="lane"><div class="player" id="player"></div></div>
+      </div>
+
+      <div class="io">
+        <div class="io-row"><span class="io-lbl">YOU</span><div class="cap" id="pA">A</div><div class="cap" id="pD">D</div></div>
+        <div class="io-row"><span class="io-lbl">GAME</span><div class="cap game" id="gA">A</div><div class="cap game" id="gD">D</div></div>
+        <div class="io-state" id="ioState">IDLE</div>
+      </div>
+      <button class="tap-pad" id="tapA" aria-label="Hold A">A</button>
+      <button class="tap-pad right" id="tapD" aria-label="Hold D">D</button>
+    </div>
+  </section>
+
+  <!-- FEATURES -->
+  <section id="features" class="section container">
+    <p class="kicker">FEATURES</p>
+    <h2>Built for gamers. Light as air.</h2>
+    <div class="grid">
+      <article class="card"><div class="ic">⚡</div><h3>Instant direction switch</h3><p>The newest key takes over the moment you press it and hands back the moment you let go. No dead zone, no stutter.</p></article>
+      <article class="card"><div class="ic">⌨️</div><h3>Any keys, any layout</h3><p>Pair letters, number keys, numpad, arrows or F-keys. Up to 16 pairs, each with Last input, First input or Neutral mode.</p></article>
+      <article class="card"><div class="ic">🎯</div><h3>Counter-strafe overlay</h3><p>Goes green when you fire with both strafe keys held. Tracks shots and accuracy so you can see yourself improve.</p></article>
+      <article class="card"><div class="ic">🖥️</div><h3>Second-monitor ready</h3><p>Click-through and always on top. Put it on any screen, anchor it, resize it, or drag it exactly where you want.</p></article>
+      <article class="card"><div class="ic">🪶</div><h3>Zero FPS impact</h3><p>Event-driven hooks on their own thread, no polling, no GPU usage. About 0.02% CPU while you play.</p></article>
+      <article class="card"><div class="ic">🔌</div><h3>Runs in the tray</h3><p>Starts with Windows if you want. Press <kbd>F8</kbd> anywhere, even in-game, to switch it on or off.</p></article>
+    </div>
+  </section>
+
+  <!-- OVERLAY -->
+  <section id="overlay" class="section container split">
+    <div>
+      <p class="kicker">PRACTICE OVERLAY</p>
+      <h2>Train the shot that lands.</h2>
+      <p class="sub">In most tactical shooters your bullets go straight when you've stopped moving. The overlay shows your keys and mouse live and tells you instantly whether your shot was clean.</p>
+      <ul class="legend">
+        <li><span class="dot good"></span><b>STRAIGHT SHOT</b> — fired with A + D held</li>
+        <li><span class="dot hot"></span><b>MOVING SHOT</b> — fired while still strafing</li>
+        <li><span class="dot acc"></span><b>READY — FIRE</b> — you're set, take the shot</li>
+      </ul>
+      <p class="sub small">Tip: use Borderless / Windowed Fullscreen to see it over your game, or put it on a second monitor with any display mode.</p>
+    </div>
+    <div class="shot-stack" aria-hidden="true">
+      <div class="ov mini good">
+        <div class="ov-status s-good">STRAIGHT SHOT</div>
+      </div>
+      <div class="ov mini hot">
+        <div class="ov-status s-hot">MOVING SHOT</div>
+      </div>
+      <div class="ov mini">
+        <div class="ov-status s-ready">READY — FIRE</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- DOWNLOAD -->
+  <section id="download" class="section container">
+    <div class="download-card">
+      <div>
+        <p class="kicker">GET STRAFE MASTER</p>
+        <h2>Up and running in 10 seconds.</h2>
+        <ol class="steps">
+          <li><b>Download</b> StrafeMaster.exe</li>
+          <li><b>Double-click</b> it. No installer, no extra downloads.</li>
+          <li>If Windows SmartScreen appears, click <b>More info → Run anyway</b>. The app is new and not code-signed yet.</li>
+        </ol>
+      </div>
+      <div class="download-side">
+        <a class="btn btn-lg dl-link" href="https://github.com/SinuraWahalathanthri/strafe-master-download/releases/latest/download/StrafeMaster.exe">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v12m0 0l-5-5m5 5l5-5M4 19h16" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          Download StrafeMaster.exe
+        </a>
+        <p class="meta center"><span class="ver">v1.0.0</span> · Windows 10 / 11 · <span id="dlCount"></span></p>
+        <a class="notes" href="https://github.com/SinuraWahalathanthri/strafe-master-download/releases" target="_blank" rel="noopener">Release notes &amp; older versions →</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- FAQ -->
+  <section id="faq" class="section container narrow">
+    <p class="kicker">FAQ</p>
+    <h2>Questions.</h2>
+    <details><summary>Is it a cheat?</summary><p>No aimbot, no wallhack, no memory reading. Strafe Master only decides which of two opposing movement keys your game receives — the same idea as "snap tap" / "rapid trigger" features built into some gaming keyboards. However, <b>some games restrict SOCD/snap-tap software</b> (for example, Valve's official CS2 servers can kick players using it). Always check the current rules for the game you play and press <kbd>F8</kbd> to turn it off where it isn't allowed. The overlay on its own only reads input and never changes it.</p></details>
+    <details><summary>Will it lower my FPS?</summary><p>No. It doesn't poll, doesn't use your GPU, and sits at roughly 0.02% CPU in the background with about 55 MB of RAM.</p></details>
+    <details><summary>Why does Windows show a SmartScreen warning?</summary><p>New apps without a paid code-signing certificate get flagged until they build reputation. Click <b>More info → Run anyway</b>.</p></details>
+    <details><summary>The overlay doesn't show over my game.</summary><p>Exclusive fullscreen hides all overlays. Switch your game to <b>Borderless</b> or <b>Windowed Fullscreen</b>, or put the overlay on your second monitor.</p></details>
+    <details><summary>My keys don't respond in a certain game.</summary><p>If the game runs as administrator, Windows blocks normal apps from seeing its input. Right-click StrafeMaster.exe → <b>Run as administrator</b>.</p></details>
+    <details><summary>Can I use it for chat?</summary><p>Press <kbd>F8</kbd> to pause snap tap before typing so fast A/D rolls don't repeat letters, then press it again to turn it back on.</p></details>
+  </section>
+</main>
+
+<footer class="footer">
+  <div class="container foot-inner">
+    <span class="brand-name small">STRAFE <b>MASTER</b></span>
+    <span>© 2026 Sinura Wahalathanthri. All rights reserved.</span>
+  </div>
+</footer>
+
+<script src="script.js"></script>
+</body>
+</html>

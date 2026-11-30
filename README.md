@@ -1,0 +1,21 @@
+# Strafe Master
+
+**Snap tap for any keyboard, plus a counter-strafe practice overlay. Free for Windows 10/11.**
+
+## ⬇️ [Download StrafeMaster.exe](https://github.com/SinuraWahalathanthri/strafe-master-download/releases/latest/download/StrafeMaster.exe)
+
+Double-click to run. No installer needed. If Windows SmartScreen appears, click **More info → Run anyway**.
+
+### Features
+- **Snap tap:** the last direction you press wins instantly, then hands back when you let go.
+- **Any key pairs:** letters, numbers, numpad, arrows, with Last input / First input / Neutral modes.
+- **Practice overlay:** goes green on a STRAIGHT SHOT (A + D + Left Click), tracks your accuracy, and works on any monitor.
+- **Light on your PC:** about 0.02% CPU, ~150 KB, runs from the tray, and **F8** toggles it anywhere.
+
+### ⚠️ Fair play
+Some games restrict snap-tap/SOCD software (for example, Valve's official CS2 servers). Check the rules for your game and press **F8** to switch the engine off where it isn't allowed.
+
+---
+This repository hosts the download page and release builds only. The source code is private.
+
+© 2026 Sinura Wahalathanthri. All rights reserved. Redistribution, modification or resale of the software is not permitted.
